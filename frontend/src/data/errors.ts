@@ -1,0 +1,40 @@
+import type { ErrorRecord } from '../types/tracebit';
+
+export const DEMO_ERRORS: ErrorRecord[] = [
+  {
+    id: 'ERR-101',
+    title: "TypeError: Cannot read properties of undefined (reading 'slotId')",
+    errorType: 'TypeError',
+    severity: 'critical',
+    occurrences: 128,
+    affectedSessions: 42,
+    firstSeen: '2 hours ago',
+    lastSeen: '4 mins ago',
+    status: 'open',
+    investigationId: 'INV-0001',
+  },
+  {
+    id: 'ERR-102',
+    title: 'Error: Invalid page index -1 requested',
+    errorType: 'StateError',
+    severity: 'high',
+    occurrences: 34,
+    affectedSessions: 19,
+    firstSeen: '1 day ago',
+    lastSeen: '25 mins ago',
+    status: 'investigating',
+    investigationId: 'INV-0002',
+  },
+  {
+    id: 'ERR-103',
+    title: 'GET /api/v1/bookings/export.ics 504 Gateway Timeout',
+    errorType: 'NetworkError',
+    severity: 'medium',
+    occurrences: 11,
+    affectedSessions: 7,
+    firstSeen: '3 days ago',
+    lastSeen: '6 hours ago',
+    status: 'resolved',
+    investigationId: 'INV-0003',
+  },
+];

@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+:root {
+  --color-polar-night: #0B1426;
+  --color-frost-white: #EEF2F6;
+  --color-aurora-green: #3DF5A6;
+  --color-slate-blue: #192841;
+  --color-muted-grey: #64748B;
+  --color-error-red: #E11D48;
+  --color-warning-amber: #D97706;
+  --color-border: #D8E1EC;
+
+  --color-surface-low: #FFFFFF;
+  --color-surface-high: #E2E8F0;
+
+  --color-app-bg: #EEF2F6;
+  --color-card-bg: #FFFFFF;
+  --color-text-main: #0B1426;
+  --color-text-secondary: #475569;
+
+  --font-display: "Alata", sans-serif;
+  --font-sans: "Instrument Sans", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+}
+
+.dark {
+  --color-muted-grey: #94A3B8;
+  --color-error-red: #FF647C;
+  --color-warning-amber: #FFCA70;
+  --color-border: #263650;
+
+  --color-surface-low: #192841;
+  --color-surface-high: #22314A;
+
+  --color-app-bg: #0B1426;
+  --color-card-bg: #192841;
+  --color-text-main: #EEF2F6;
+  --color-text-secondary: #CBD5E1;
+}
+
+@theme {
+  --color-polar-night: var(--color-polar-night);
+  --color-frost-white: var(--color-frost-white);
+  --color-aurora-green: var(--color-aurora-green);
+  --color-slate-blue: var(--color-slate-blue);
+  --color-muted-grey: var(--color-muted-grey);
+  --color-error-red: var(--color-error-red);
+  --color-warning-amber: var(--color-warning-amber);
+  --color-border: var(--color-border);
+
+  --color-surface-low: var(--color-surface-low);
+  --color-surface-high: var(--color-surface-high);
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-app-bg);
+    color: var(--color-text-main);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    background-color: var(--color-app-bg);
+    color: var(--color-text-main);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Global semantic dark-mode adaptation for shared light-first classes */
+.dark .bg-frost-white,
+.dark .bg-frost-white\/60,
+.dark .bg-frost-white\/70,
+.dark .bg-frost-white\/80 {
+  background-color: #0B1426 !important;
+}
+
+.dark .bg-white,
+.dark .bg-white\/95,
+.dark .bg-white\/85,
+.dark .bg-white\/80,
+.dark .bg-white\/70 {
+  background-color: #192841 !important;
+}
+
+.dark .text-polar-night {
+  color: #EEF2F6 !important;
+}
+
+.dark .bg-aurora-green,
+.dark .bg-aurora-green\/20,
+.dark .bg-aurora-green\/30 {
+  color: #0B1426;
+}
+
+.dark .aurora-ambient {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(61, 245, 166, 0.08), transparent 38%),
+    radial-gradient(circle at 88% 15%, rgba(61, 245, 166, 0.04), transparent 35%);
+}
+
+.aurora-ambient {
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(61, 245, 166, 0.16), transparent 38%),
+    radial-gradient(circle at 88% 15%, rgba(11, 20, 38, 0.05), transparent 35%),
+    radial-gradient(circle at 50% 95%, rgba(61, 245, 166, 0.10), transparent 45%);
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter {
+    animation: none;
+  }
+}
